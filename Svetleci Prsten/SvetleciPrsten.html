@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animacija - Prsten</title>
+    <style>
+        /* Osnovno resetovanje i postavljanje tamne pozadine */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050210; /* Tražena boja pozadine */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Glavni element na kom radimo gradijent i rotaciju */
+        .ring {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            
+            /* 1. Linearni gradijent sa traženim bojama */
+            background: linear-gradient(45deg, #fb5dad, #55fb9f, #b97aff);
+            
+            /* 3. CSS animacija koja se beskonačno vrti */
+            animation: spinRing 2s linear infinite;
+        }
+
+        /* 5. Pseudo-element ::before za GLOW (odsjaj) ispod prstena */
+        .ring::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit; /* Preuzima isti gradijent od roditelja */
+            
+            /* 2. Filteri - blur pravi efekat rasipanja svetlosti (glow) */
+            filter: blur(25px);
+            z-index: -1; /* Smešta odsjaj iza glavnog prstena */
+        }
+
+        /* 5. Pseudo-element ::after za "rupu" u prstenu (tamni centar) */
+        .ring::after {
+            content: "";
+            position: absolute;
+            top: 25px;    /* Debljina prstena od 25px */
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+            background-color: #050210; /* Boja ista kao pozadina, formira iluziju prstena */
+            border-radius: 50%;
+        }
+
+        /* 4. 2D CSS Transformacije (unutar keyframes-a za rotaciju) */
+        @keyframes spinRing {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ring"></div>
+</body>
+</html>
